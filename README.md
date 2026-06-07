@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shaik Suhaib Ahmed — Portfolio Website
 
-## Getting Started
+A premium, conversion-focused personal portfolio for a full-stack web developer. Built with Next.js 16, TypeScript, Tailwind CSS 4, and Framer Motion.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Replace the Portrait Photo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Drop your photo into `public/images/`
+2. Rename it to `suhaib-portrait.webp` (or update the `src` in `components/sections/Hero.tsx` and `components/sections/About.tsx`)
+3. For best results: use a portrait-oriented image (taller than wide) with the face in the upper half
 
-## Learn More
+## Add a New Service
 
-To learn more about Next.js, take a look at the following resources:
+Edit `content/services.ts` — add an object to the `services` array:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```ts
+{
+  id: 'unique-id',
+  icon: '🚀',
+  title: 'Service Name',
+  subtitle: 'Short description.',
+  chips: ['Feature 1', 'Feature 2'],
+  bestFor: ['Audience 1', 'Audience 2'],   // optional
+  variant: 'light',  // 'light' | 'blue'
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+No JSX changes needed. The grid reflows automatically.
 
-## Deploy on Vercel
+## Add a New Testimonial
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Edit `content/testimonials.ts` — add an object:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```ts
+{
+  quote: "Client's exact words.",
+  name: "Full Name",
+  role: "Founder",
+  company: "Company Name, City",
+  initials: "FN",
+  accent: "#4F5BFE",  // circle background color
+}
+```
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local`:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `RESEND_API_KEY` | Optional | Enables email delivery via [Resend](https://resend.com). Without it, form submissions are logged to the server console. |
+| `CONTACT_EMAIL` | Optional | Override the recipient email (default: `webdevopsuhaib@gmail.com`) |
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub
+2. Import the repo on [vercel.com/new](https://vercel.com/new)
+3. Set environment variables in the Vercel dashboard
+4. Deploy — zero config required
+
+After deploying, update `metadataBase` in `app/layout.tsx` with your real domain.
+
+## Project Structure
+
+```
+app/              # Next.js App Router pages + API routes
+components/
+  layout/         # Navbar, Footer
+  sections/       # Hero, About, Skills, Services, Testimonials, Contact
+  ui/             # Reusable UI: PillButton, SocialLinks, SectionEyebrow
+  motion/         # FadeIn (scroll reveal), Counter (animated numbers)
+content/          # Pure TS data: services.ts, testimonials.ts, skills.ts
+lib/              # utils.ts (cn helper)
+public/images/    # suhaib-portrait.webp + og-image.png (add manually)
+```
+
+## Contact Details (hardcoded)
+
+Update these in `components/layout/Footer.tsx` and `components/sections/Contact.tsx` if they change:
+
+- Phone: +91 73306 80040
+- Email: webdevopsuhaib@gmail.com
+- GitHub: https://github.com/shaiksuhaib2020
+- LinkedIn: https://www.linkedin.com/in/shaik-suhaib-3a95a0376
+- Instagram: https://www.instagram.com/suhaib_webdev

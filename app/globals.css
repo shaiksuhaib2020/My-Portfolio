@@ -1,26 +1,190 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=general-sans@400,500,600&display=swap');
 @import "tailwindcss";
 
+/* ─── Tailwind v4 theme tokens ─────────────────────────────── */
+@theme {
+  /* Surfaces */
+  --color-bg-primary: #F4F4F6;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-deep: #0B1A4A;
+  --color-bg-deep-2: #122A6B;
+
+  /* Brand */
+  --color-brand-blue: #4F5BFE;
+  --color-brand-blue-soft: #C9CFFF;
+  --color-brand-blue-glow: #6B78FF;
+
+  /* Ink */
+  --color-ink-primary: #0A0A0A;
+  --color-ink-secondary: #4A4A52;
+  --color-ink-muted: #8A8A93;
+  --color-ink-on-dark: #FFFFFF;
+  --color-ink-on-dark-muted: #A8B2D6;
+
+  /* Typography */
+  --font-display: 'Cabinet Grotesk', system-ui, sans-serif;
+  --font-body: 'General Sans', system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-chip: 12px;
+  --radius-pill: 20px;
+  --radius-card: 28px;
+  --radius-canvas: 40px;
+
+  /* Shadows (as CSS variables used in inline styles) */
+  --shadow-card: 0 8px 32px rgba(11, 26, 74, 0.08);
+  --shadow-card-hover: 0 16px 48px rgba(79, 91, 254, 0.18);
+}
+
+/* ─── Base styles ───────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #F4F4F6;
+  --bg-elevated: #FFFFFF;
+  --bg-deep: #0B1A4A;
+  --bg-deep-2: #122A6B;
+  --brand-blue: #4F5BFE;
+  --brand-blue-soft: #C9CFFF;
+  --brand-blue-glow: #6B78FF;
+  --ink-primary: #0A0A0A;
+  --ink-secondary: #4A4A52;
+  --ink-muted: #8A8A93;
+  --ink-on-dark: #FFFFFF;
+  --ink-on-dark-muted: #A8B2D6;
+  --border-subtle: rgba(10, 10, 10, 0.06);
+  --shadow-card: 0 8px 32px rgba(11, 26, 74, 0.08);
+  --shadow-card-hover: 0 16px 48px rgba(79, 91, 254, 0.18);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  font-family: 'General Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Skip to content ───────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--brand-blue);
+  color: white;
+  border-radius: 0 0 8px 8px;
+  z-index: 9999;
+  font-family: 'General Sans', system-ui, sans-serif;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* ─── Focus ring ────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Scroll offset for sticky nav ─────────────────────────── */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ─── Custom scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--brand-blue-soft); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-blue); }
+
+/* ─── Heading size utilities ─────────────────────────────── */
+.heading-hero {
+  font-size: 3rem;
+}
+
+.heading-section {
+  font-size: 2.5rem;
+}
+
+.heading-section-lg {
+  font-size: 2.5rem;
+}
+
+.about-right-col {
+  text-align: left;
+}
+
+.heading-about {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .heading-about {
+    font-size: 1.8rem;
+  }
+}
+
+.section-eyebrow {
+  font-size: 1.2rem;
+}
+
+/* ─── Services grid ──────────────────────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.service-card {
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .heading-hero {
+    font-size: 2rem;
+  }
+  .heading-section {
+    font-size: 1.75rem;
+  }
+  .heading-section-lg {
+    font-size: 1.75rem;
+  }
 }
